@@ -30,6 +30,7 @@ export default function Process() {
         <div className="fly" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <Reveal className="fly__wheel">
             <div className="fly__ring" />
+            <span className="fly__orbit" aria-hidden="true" />
             {p.stages.map((s, i) => (
               <button key={s.name} className={`fly__node ${i === on ? 'is-on' : ''}`} style={POS[i]} onClick={() => setOn(i)} aria-label={s.name}>
                 {i + 1}

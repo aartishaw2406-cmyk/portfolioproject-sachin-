@@ -17,17 +17,49 @@ import About from './components/sections/About.jsx';
 import Writing from './components/sections/Writing.jsx';
 import Faq from './components/sections/Faq.jsx';
 import Contact from './components/sections/Contact.jsx';
+import BlogPost from './components/sections/BlogPost.jsx';
 
 const IDS = site.sections.map((s) => s.id);
 
+/** "#/blog/some-slug" opens an article page; any other hash is a normal section anchor. */
+const readSlug = () => {
+  const m = window.location.hash.match(/^#\/blog\/([\w-]+)/);
+  return m ? m[1] : null;
+};
+
 export default function App() {
-  const active = useScrollSpy(IDS);
+  const [slug, setSlug] = useState(readSlug);
+  const active = useScrollSpy(slug ? [] : IDS);
   const [drawer, setDrawer] = useState(false);
   const [palette, setPalette] = useState(false);
   const [prefillUrl, setPrefillUrl] = useState('');
 
   const closeDrawer = useCallback(() => setDrawer(false), []);
   const closePalette = useCallback(() => setPalette(false), []);
+
+  // switch between the home page and an article when the address changes
+  useEffect(() => {
+    const onHash = () => setSlug(readSlug());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+
+  // articles use the dark theme (see body.is-dark in sections.css)
+  useEffect(() => {
+    document.body.classList.toggle('is-dark', Boolean(slug));
+  }, [slug]);
+
+  // after the page swaps, jump to the article top or to the clicked section
+  useEffect(() => {
+    if (slug) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    const id = window.location.hash.slice(1);
+    if (id && !id.startsWith('/')) {
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }));
+    }
+  }, [slug]);
 
   // Ctrl/Cmd + K opens the command palette
   useEffect(() => {
@@ -43,23 +75,29 @@ export default function App() {
 
   return (
     <>
-      <Header active={active} onOpenMenu={() => setDrawer(true)} onOpenSearch={() => setPalette(true)} />
+      <Header active={slug ? 'writing' : active} onOpenMenu={() => setDrawer(true)} onOpenSearch={() => setPalette(true)} />
       <SideDrawer open={drawer} onClose={closeDrawer} />
       <CommandPalette open={palette} onClose={closePalette} />
 
-      <main>
-        <Hero />
-        <Why />
-        <Services />
-        <Results />
-        <Projects />
-        <Process />
-        <Toolbox />
-        <About />
-        <Writing />
-        <Faq />
-        <Contact prefillUrl={prefillUrl} />
-      </main>
+      {slug ? (
+        <main>
+          <BlogPost slug={slug} />
+        </main>
+      ) : (
+        <main>
+          <Hero />
+          <Why />
+          <Services />
+          <Results />
+          <Projects />
+          <Process />
+          <Toolbox />
+          <About />
+          <Writing />
+          <Faq />
+          <Contact prefillUrl={prefillUrl} />
+        </main>
+      )}
 
       <div className="container">
         <section className="finale dots-bg" aria-label="Final call to action">

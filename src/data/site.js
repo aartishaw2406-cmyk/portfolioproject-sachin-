@@ -1,3 +1,5 @@
+import { articles } from './posts.js';
+
 /* ------------------------------------------------------------------
    ALL SITE CONTENT LIVES HERE. Edit text, numbers and links in this file only.
    Text wrapped in *stars* becomes the italic gradient serif word in headings.
@@ -11,13 +13,13 @@ export const site = {
     tagline: 'SEO & AI Search Visibility Specialist',
     years: '6–7 years',
     initials: 'SS',
-    photo: '',
+    photo: '/me.jpg',
   },
   tz: 'Asia/Kolkata',
   contact: {
-    whatsapp: 'https://wa.me/910000000000',
-    phone: '+91 00000 00000',
-    phoneHref: 'tel:+910000000000',
+    whatsapp: 'https://wa.me/919665504440',
+    phone: '+91 96655 04440',
+    phoneHref: 'tel:+919665504440',
     email: 'hello@example.com',
     calendly: 'https://calendly.com/your-handle/30min',
     city: 'Nashik',
@@ -423,7 +425,7 @@ export const site = {
     eyebrow: 'Toolbox',
     title: 'SEO, GEO and AIO, *wired together.*',
     lead: 'The tools I work in every week. Hover, or tap, to see how each one is used.',
-    categories: [['Search', '#3fae7f'], ['Measurement', '#3b8fe0'], ['Build', '#e8a23c']],
+    categories: [['Search', '#3fae7f'], ['Measurement', '#3b8fe0'], ['Build', '#e8a23c'], ['Niches', '#8b5cf6']],
     tools: [
       {
         name: 'Google Search Console',
@@ -451,6 +453,14 @@ export const site = {
         cat: 'Search',
         desc: 'Identify technical and content issues.',
       },
+      { name: 'Technical SEO', cat: 'Search', desc: 'Crawling, indexing, canonicals, redirects and Core Web Vitals.' },
+      { name: 'Keyword research', cat: 'Search', desc: 'Search-intent mapping and topic clusters built from real queries.' },
+      { name: 'On-page SEO', cat: 'Search', desc: 'Titles, headings, internal links and content optimisation.' },
+      { name: 'Schema markup', cat: 'Search', desc: 'Structured data that helps search engines understand a page.' },
+      { name: 'E-commerce SEO', cat: 'Niches', desc: 'Category, product and shopping-experience optimisation.' },
+      { name: 'Restaurant SEO', cat: 'Niches', desc: 'Local visibility and organic traffic for restaurants.' },
+      { name: 'Healthcare Local SEO', cat: 'Niches', desc: 'Local search visibility for clinics and specialist services.' },
+      { name: 'Local business SEO', cat: 'Niches', desc: 'Google Business Profile and map visibility for local businesses.' },
     ],
   },
   about: {
@@ -474,37 +484,8 @@ export const site = {
   writing: {
     eyebrow: 'Writing',
     title: 'Notes from the *front line* of AI search.',
-    posts: [
-      {
-        cat: 'SEO & Technical SEO',
-        title: '[Add article title]',
-        date: 'Add date',
-        href: '#',
-        cover: { title: 'SEO & Technical SEO', sub: 'Article coming soon' },
-      },
-      {
-        cat: 'Local SEO & GBP',
-        title: '[Add article title]',
-        date: 'Add date',
-        href: '#',
-        cover: { title: 'Local SEO & Google Business Profile', sub: 'Article coming soon' },
-      },
-      {
-        cat: 'AIO, AEO & GEO',
-        title: '[Add article title]',
-        date: 'Add date',
-        href: '#',
-        cover: { title: 'AIO, AEO & GEO', sub: 'Article coming soon' },
-      },
-      {
-        cat: 'AI Search',
-        title: '[Add article title]',
-        date: 'Add date',
-        href: '#',
-        cover: { title: 'AI Search & Digital Marketing', sub: 'Article coming soon' },
-      },
-    ],
-    total: 0,
+    posts: articles.map((a) => ({ cat: a.cat, title: a.title, date: a.date, href: `#/blog/${a.slug}`, cover: a.cover })),
+    total: articles.length,
   },
   faq: {
     title: 'Questions people *ask.*',

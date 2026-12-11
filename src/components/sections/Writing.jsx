@@ -18,7 +18,7 @@ export default function Writing() {
               </div>
               <div className="post__meta mono">
                 <span>{p.cat}</span>
-                <time>{p.date}</time>
+                {p.date && <time>{p.date}</time>}
               </div>
               <h3>{p.title}</h3>
             </Reveal>

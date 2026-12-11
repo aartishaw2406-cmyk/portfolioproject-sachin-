@@ -28,6 +28,7 @@ export default function Toolbox() {
             <button
               key={x.name}
               className={`tpill ${sel === i ? 'is-on' : ''}`}
+              style={{ '--i': i }}
               onMouseEnter={() => setSel(i)}
               onFocus={() => setSel(i)}
               onClick={() => setSel(i)}
